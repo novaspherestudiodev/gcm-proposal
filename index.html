@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ghana Chamber of Mines | Industry Nexus</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;800&family=Open+Sans:wght@400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+
+<div id="preloader">
+    <div class="loader-content">
+        <img src="logo.png" alt="GCM Logo" style="width: 120px; height: auto; margin-bottom: 20px;">
+        
+        <div class="loader-bar"><div class="bar-fill"></div></div>
+    </div>
+</div>
+
+    <nav id="navbar">
+        <div class="nav-container">
+            <div class="brand">
+                <img src="logo.png" alt="GCM Logo" class="logo-img" style="height: 50px; width: auto;">
+                
+                <div class="logo-text">
+                    <span class="main">GHANA CHAMBER OF MINES</span>
+                    <span class="sub">INTEGRATED DATA PLATFORM</span>
+                </div>
+            </div>
+            
+            <div class="nav-menu">
+                <a href="#" class="nav-link active">Home</a>
+                <a href="#" class="nav-link">About GCM</a>
+                <a href="#" class="nav-link">Data Portal</a>
+                <a href="#" class="nav-link">Media Centre</a>
+            </div>
+
+            <div class="nav-actions">
+                <button class="btn btn-outline" onclick="openLogin()">Member Login</button>
+                <button class="btn btn-primary" onclick="alert('Please click on Member Login to access the dashboard.')">Join Chamber</button>
+            </div>
+
+            <div class="mobile-toggle">
+                <i class="fas fa-bars"></i>
+            </div>
+        </div>
+    </nav>
+
+    <header class="hero-section">
+        <div class="overlay-gradient"></div>
+        
+        <video autoplay muted loop playsinline class="hero-video">
+             <source src="https://www.pexels.com/download/video/8733007.mp4" type="video/mp4">
+        </video>
+
+        <div class="hero-content">
+            <div class="content-wrapper">
+                <span class="hero-tag">EST. 1928 — THE VOICE OF THE INDUSTRY</span>
+                <h1 class="hero-title">
+                    ADVANCING RESPONSIBLE <br>
+                    <span class="highlight-gold">MINING IN GHANA</span>
+                </h1>
+                <p class="hero-desc">
+                    The central hub for industry governance, real-time production data, 
+                    and sustainable development policy.
+                </p>
+                
+                <div class="hero-buttons">
+                    <button class="btn btn-primary btn-lg" onclick="alert('Please click on Member Login to access industry reports.')">
+                        ACCESS INDUSTRY REPORTS <i class="fas fa-arrow-right"></i>
+                    </button>
+                    <button class="btn btn-white btn-lg" onclick="alert('Please click on Member Login to view impact data.')">
+                        <i class="fas fa-play"></i> VIEW OUR IMPACT
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <div class="trust-bar">
+            <div class="trust-label">OUR STRATEGIC PARTNERS</div>
+            <div class="logo-grid">
+                <div class="partner-logo">GOLD FIELDS</div>
+                <div class="partner-logo">ANGLOGOLD ASHANTI</div>
+                <div class="partner-logo">NEWMONT</div>
+                <div class="partner-logo">PERSEUS</div>
+                <div class="partner-logo">GOLDFIELD</div>
+                <div class="partner-logo">ADAMUS</div>
+            </div>
+        </div>
+    </header>
+
+    <section id="auth-overlay" class="hidden">
+        <div class="auth-backdrop" onclick="closeAuth()"></div>
+        
+        <div class="auth-card">
+            <button class="close-btn" onclick="closeAuth()"><i class="fas fa-times"></i></button>
+
+            <div class="auth-visual">
+                <div class="visual-content">
+                    <img src="logo.png" alt="GCM Logo" style="height: 80px; width: auto; margin-bottom: 20px;">
+                    <h3>GCM DATA NEXUS</h3>
+                    <p>Secure access to real-time production statistics, ESG reports, and industry intelligence.</p>
+                    <div class="auth-footer">
+                        <span>Protected by 256-bit SSL Encryption</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="auth-forms">
+                <div class="auth-tabs">
+                    <button class="tab-btn active" onclick="switchAuth('login')">MEMBER LOGIN</button>
+                    <button class="tab-btn" onclick="switchAuth('register')">APPLY FOR MEMBERSHIP</button>
+                </div>
+                <div id="view-login" class="auth-view active">
+                    <form onsubmit="handleLogin(event)">
+                        <div class="input-group">
+                            <label>Corporate Email</label>
+                            <input type="email" placeholder="name@company.com" required>
+                            <i class="fas fa-check-circle valid-icon"></i>
+                        </div>
+                        <div class="input-group">
+                            <label>Password</label>
+                            <input type="password" placeholder="••••••••" required>
+                        </div>
+                        <div class="form-actions">
+                            <a href="#" class="forgot-pass">Forgot Credentials?</a>
+                        </div>
+                        <button type="submit" class="btn btn-primary btn-block">
+                            ACCESS DASHBOARD <i class="fas fa-lock"></i>
+                        </button>
+                    </form>
+
+                    <div id="login-skeleton" class="skeleton-wrapper hidden">
+                        <div class="sk-header"></div>
+                        <div class="sk-grid">
+                            <div class="sk-card"></div>
+                            <div class="sk-card"></div>
+                            <div class="sk-card"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="view-register" class="auth-view">
+                    <form onsubmit="handleRegister(event)">
+                        <div class="input-row">
+                            <div class="input-group">
+                                <label>Company Name</label>
+                                <input type="text" placeholder="e.g. Gold Fields" required>
+                            </div>
+                            <div class="input-group">
+                                <label>Official Rep.</label>
+                                <input type="text" placeholder="Full Name" required>
+                            </div>
+                        </div>
+
+                        <div class="input-group">
+                            <label>Membership Category</label>
+                            <select id="member-category" onchange="toggleFields()">
+                                <option value="" disabled selected>Select Category...</option>
+                                <option value="mining">Class A: Producing Mining Company</option>
+                                <option value="exploration">Class B: Exploration Company</option>
+                                <option value="service">Class C: Support Service</option>
+                                <option value="affiliate">Affiliate (Energy/Cement)</option>
+                            </select>
+                        </div>
+
+                        <div id="license-field" class="input-group hidden-field">
+                            <label style="color: var(--gold);">Minerals Commission License No.</label>
+                            <input type="text" placeholder="MC-2025-XXX-XX" style="border-color: var(--gold);">
+                            <small>Required for Class A & B Verification</small>
+                        </div>
+
+                        <div class="input-group">
+                            <label>Corporate Email</label>
+                            <input type="email" required>
+                        </div>
+
+                        <button type="submit" class="btn btn-primary btn-block">
+                            SUBMIT APPLICATION
+                        </button>
+                        <p class="terms">By applying, you agree to the GCM Constitution & Code of Ethics.</p>
+                    </form>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <section id="dashboard-section" class="hidden">
+        
+        <div class="dash-layout">
+            <aside class="glass-sidebar">
+                <div class="logo-area">
+                    <img src="logo.png" alt="GCM" style="width: 40px; height: auto;">
+                </div>
+                
+                <nav class="glass-nav">
+                    <a href="#" class="active" title="Overview"><i class="fas fa-home"></i></a>
+                    <a href="#" title="Analytics"><i class="fas fa-chart-pie"></i></a>
+                    <a href="#" title="Members"><i class="fas fa-users"></i></a>
+                    <a href="#" title="Documents"><i class="fas fa-folder-open"></i></a>
+                    <a href="#" title="Settings"><i class="fas fa-cog"></i></a>
+                </nav>
+
+                <div class="logout-area">
+                    <button onclick="logout()"><i class="fas fa-sign-out-alt"></i></button>
+                </div>
+            </aside>
+
+            <main class="glass-main">
+                
+                <header class="glass-header">
+                    <div class="header-text">
+                        <h2>Mining Intelligence Hub</h2>
+                        <p>Welcome back, Gold Fields Ghana</p>
+                    </div>
+                    <div class="header-tools">
+                        <div class="search-glass">
+                            <i class="fas fa-search"></i>
+                            <input type="text" placeholder="Search data...">
+                        </div>
+                        <div class="profile-glass">
+                            <img src="https://ui-avatars.com/api/?name=John+Doe&background=F5B932&color=1D1D1B" alt="Profile">
+                            <div class="notify-dot"></div>
+                        </div>
+                    </div>
+                </header>
+
+                <div class="stats-grid">
+                    
+                    <div class="tilt-card highlight-card">
+                        <div class="card-content">
+                            <h3>Total Contribution</h3>
+                            <div class="circular-progress">
+                                <svg>
+                                    <circle cx="70" cy="70" r="70"></circle>
+                                    <circle cx="70" cy="70" r="70" id="progress-ring"></circle>
+                                </svg>
+                                <div class="percentage">
+                                    <h4 id="revenue-count">$0B</h4>
+                                    <span>Fiscal Year</span>
+                                </div>
+                            </div>
+                            <div class="mini-legend">
+                                <span class="dot gold"></span> Royalties
+                                <span class="dot red"></span> Taxes
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="tilt-card member-card">
+                        <div class="glass-badge">PRODUCER</div>
+                        <div class="member-icon"><i class="fas fa-gem"></i></div>
+                        <h4>AngloGold Ashanti</h4>
+                        <p>Obuasi Mine</p>
+                        <div class="card-val">$450M</div>
+                    </div>
+
+                    <div class="tilt-card member-card">
+                        <div class="glass-badge">PRODUCER</div>
+                        <div class="member-icon"><i class="fas fa-mountain"></i></div>
+                        <h4>Newmont Africa</h4>
+                        <p>Ahafo South</p>
+                        <div class="card-val">$620M</div>
+                    </div>
+
+                    <div class="tilt-card member-card">
+                        <div class="glass-badge">EXPLORATION</div>
+                        <div class="member-icon"><i class="fas fa-compass"></i></div>
+                        <h4>Cardinal Res.</h4>
+                        <p>Namdini Project</p>
+                        <div class="card-val">$120M</div>
+                    </div>
+
+                </div>
+
+                <div class="analytics-grid">
+                    
+                    <!-- BIG CHART -->
+                    <div class="tilt-card chart-container">
+                        <div class="chart-head">
+                            <h3>Production Trends (Oz)</h3>
+                            <div class="chart-tabs">
+                                <span class="active">Watch</span>
+                                <span>Submit</span>
+                            </div>
+                        </div>
+                        <div class="canvas-box">
+                            <canvas id="mainDashChart"></canvas>
+                        </div>
+                    </div>
+
+                    <div class="widgets-col">
+                        <div class="tilt-card widget activity-widget">
+                            <h3>Recent Activity</h3>
+                            <div class="activity-item">
+                                <div class="icon-box"><i class="fas fa-file-upload"></i></div>
+                                <div>
+                                    <h5>Q3 Report Uploaded</h5>
+                                    <small>2 mins ago</small>
+                                </div>
+                            </div>
+                            <div class="activity-item">
+                                <div class="icon-box red"><i class="fas fa-exclamation-triangle"></i></div>
+                                <div>
+                                    <h5>Safety Alert: Tarkwa</h5>
+                                    <small>1 hour ago</small>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="tilt-card widget stat-widget">
+                            <div class="stat-box blue">
+                                <h3>760</h3>
+                                <small>Active Permits</small>
+                            </div>
+                            <div class="stat-box gold">
+                                <h3>1,578</h3>
+                                <small>Employees</small>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </main>
+        </div>
+    </section>
+    
+    <script src="script.js"></script>
+</body>
+</html>
